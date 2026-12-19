@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Снегопад на всю страницу</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #1e1e1e;
+        }
+
+        .snowflake {
+            position: fixed;
+            top: -5vh;
+            color: #fff;
+            font-size: 16px;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) translateX(5vw);
+                opacity: 0.7;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<script>
+    const colors = ['#ffffff', '#ff0000', '#0000ff'];
+    const COUNT = 100;
+
+    function createSnowflake() {
+        const flake = document.createElement('div');
+        flake.classList.add('snowflake');
+        flake.textContent = '*';
+
+        flake.style.left = Math.random() * 100 + 'vw';
+        flake.style.color = colors[Math.floor(Math.random() * colors.length)];
+        flake.style.fontSize = (12 + Math.random() * 14) + 'px';
+        flake.style.animationDuration = (4 + Math.random() * 8) + 's';
+        flake.style.animationDelay = (-Math.random() * 12) + 's';
+
+        document.body.appendChild(flake);
+    }
+
+    for (let i = 0; i < COUNT; i++) {
+        createSnowflake();
+    }
+</script>
+
+</body>
+</html>
